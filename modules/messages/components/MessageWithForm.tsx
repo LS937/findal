@@ -261,7 +261,7 @@ function MessageWithForm({ chatId }: { chatId: string }) {
                         <ReasoningContent>{runningNode}</ReasoningContent>
                       </Reasoning>
                     )}
-                    <MessageContent>
+                    <MessageContent className="group-[.is-user]:text-black">
                       <MessageResponse>{message.content}</MessageResponse>
                     </MessageContent>
                   </Message>

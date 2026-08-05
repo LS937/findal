@@ -12,7 +12,7 @@ async function AuthLayout({ children }: { children: ReactNode }) {
       redirect("/sign-in")
   } */
 
-  return <div suppressHydrationWarning className="min-h-screen w-full p-32">{children}</div>;
+  return <div suppressHydrationWarning className="min-h-screen w-full">{children}</div>;
 }
 
 export default AuthLayout;

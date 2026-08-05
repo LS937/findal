@@ -1,45 +1,46 @@
-import { type CSSProperties, type ReactNode } from "react";
+"use client";
+import React from "react";
 
-type GradientBackgroundProps = {
-  children?: ReactNode;
-  className?: string;
-};
-
-const baseGradient: CSSProperties = {
-  background:
-    "linear-gradient(132deg, rgba(7, 20, 56, 0.98) 0%, rgba(15, 60, 99, 0.92) 34%, rgba(117, 211, 232, 0.82) 68%, rgba(132, 229, 170, 0.88) 100%)",
-  filter: "saturate(0.86)",
-};
-
-const softLight: CSSProperties = {
-  background:
-    "radial-gradient(circle at 18% 18%, rgba(151, 244, 199, 0.5), transparent 30%), radial-gradient(circle at 76% 24%, rgba(184, 238, 255, 0.55), transparent 36%), radial-gradient(circle at 44% 86%, rgba(255, 255, 255, 0.28), transparent 38%)",
-};
-
-const noise: CSSProperties = {
-  backgroundImage:
-    "radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.34) 1px, transparent 0)",
-  backgroundSize: "3px 3px",
-};
-
-export default function GradientBackground({
+export function GradientBackground({
   children,
-  className = "",
-}: GradientBackgroundProps) {
+  className,
+}: {
+  children?: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
-      className={`relative isolate min-h-[28rem] overflow-hidden rounded-lg border border-white/45 shadow-[0_24px_70px_-36px_rgba(4,18,48,0.65)] ${className}`}
-      style={baseGradient}
+      className={`relative isolate flex h-full w-full items-center justify-center overflow-hidden bg-[#1a1a1c] ${className ?? ""}`}
     >
-      <div className="absolute inset-0" style={softLight} />
-      <div className="absolute inset-0 bg-white/10 backdrop-blur-[0.7px]" />
+      {/* Layer 1: base gradient + SVG turbulence noise, contrast/brightness boosted */}
       <div
-        className="absolute inset-0 opacity-[0.12] mix-blend-soft-light"
-        style={noise}
+        className="absolute inset-0"
+        style={{
+          background: `
+            radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,0.55) 0%, rgba(140,140,150,0.28) 35%, transparent 72%),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+          `,
+          backgroundBlendMode: "overlay",
+          filter: "contrast(150%) brightness(340%)",
+        }}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.08),rgba(255,255,255,0.22)_50%,rgba(255,255,255,0.08))]" />
 
-      {children ? <div className="relative z-10">{children}</div> : null}
+      {/* Layer 2: much lighter multiply pass — just enough to tame color noise, not darken everything */}
+      <div
+        className="absolute inset-0 bg-[#0a0a0a]"
+        style={{ mixBlendMode: "multiply", opacity: 0.45 }}
+      />
+
+      {/* Layer 3: soft vignette, lighter than before */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ boxShadow: "inset 0 0 160px 60px rgba(0,0,0,0.6)" }}
+      />
+
+      {/* content */}
+      <div className="relative z-10">{children}</div>
     </div>
   );
 }
+
+export default GradientBackground;

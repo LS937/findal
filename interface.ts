@@ -12,7 +12,6 @@ export interface MessageInterface {
   updatedAt?: Date
 }
 
-
 export interface ChatItem {
   id?: string
   title: string

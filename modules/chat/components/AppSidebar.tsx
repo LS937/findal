@@ -26,6 +26,7 @@ import {
   ChevronDown,
   MoreHorizontal,
   PenBoxIcon,
+  StarsIcon,
   Search,
   Trash2,
 } from "lucide-react";
@@ -58,9 +59,11 @@ import DeleteDialog from "./DeleteDialog";
 import { useRouter } from "next/navigation";
 import { MessageRole, MessageType } from "@/lib/generated/prisma/enums";
 import { ChatItem } from "@/interface";
+import {Edu_NSW_ACT_Cursive} from "next/font/google"
 
 
 
+const findal_font = Edu_NSW_ACT_Cursive({ subsets: ['latin'], weight: "500" })
 
 export function AppSidebar({
   user,
@@ -149,14 +152,32 @@ export function AppSidebar({
   return (
     <Sidebar variant="sidebar">
       <SidebarHeader className="pt-4 flex flex-col gap-4">
-        <div className="space-y-8">
-          <h1 className="text-xl">Findal</h1>
-          <Button variant={"outline"} size={"sm"} className="w-full cursor-pointer" onClick={() => router.push("/")}>
-            <span>
-              <PenBoxIcon />
-            </span>
-            New Chat
-          </Button>
+        <div className="space-y-8 flex flex-col items-center">
+          <h1 className={findal_font.className}>Findal</h1>
+          <div className="flex flex-col gap-2 w-full">
+            <Button
+              variant={"outline"}
+              size={"sm"}
+              className="w-full cursor-pointer text-sm"
+              onClick={() => router.push("/")}
+            >
+              <span>
+                <PenBoxIcon />
+              </span>
+              New Chat
+            </Button>
+            <Button
+              variant={"outline"}
+              size={"sm"}
+              className="w-full cursor-pointer text-sm"
+              onClick={() => router.push("/upgrade")}
+            >
+              <span>
+                <StarsIcon />
+              </span>
+              Upgrade
+            </Button>
+          </div>
         </div>
         <div>
           <InputGroup className="max-w-xs">
@@ -175,7 +196,7 @@ export function AppSidebar({
       <SidebarContent className="m-4">
         {filteredChats.length == 0 ? (
           <SidebarGroup>
-            <h2 className="text-muted-foreground">No chats yet...</h2>
+            <h2 className="text-muted-foreground text-xs">No chats yet...</h2>
           </SidebarGroup>
         ) : (
           <>
@@ -202,7 +223,9 @@ export function AppSidebar({
                                 <SidebarMenuButton
                                   asChild
                                   className="h-full text-xs w-full"
-                                  onClick={() => setSelectedChatId(chat.id as string)}
+                                  onClick={() =>
+                                    setSelectedChatId(chat.id as string)
+                                  }
                                 >
                                   <Link href={`/chat/${chat.id}`}>
                                     {chat.title}
@@ -220,7 +243,9 @@ export function AppSidebar({
                                           className="cursor-pointer"
                                           onSelect={(event) => {
                                             event.preventDefault();
-                                            setSelectedChatId(chat.id as string);
+                                            setSelectedChatId(
+                                              chat.id as string,
+                                            );
                                             setIsDeleteDialogOpen(true);
                                           }}
                                         >

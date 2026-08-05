@@ -19,7 +19,8 @@ export const currentUser = async () => {
                     email: true,
                     image: true,
                     createdAt: true,
-                    updatedAt: true
+                    updatedAt: true,
+                    isPro: true
                 }
             })
 

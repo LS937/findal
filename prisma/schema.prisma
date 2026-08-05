@@ -23,6 +23,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  isPro         Boolean @default(false)
 
   @@unique([email])
   @@map("user")
