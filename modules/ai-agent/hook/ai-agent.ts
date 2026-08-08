@@ -7,12 +7,12 @@ type Props = {
   onFinished: (finalText: string, userMessage: string) => Promise<void>;
 };
 
-export const useAIModels = () => {
-    return useQuery({
-        queryKey: ["ai-models"],
-        queryFn: () => fetch("/api/ai/get-models").then(res => res.json())
-    });
-}
+// export const useAIModels = () => {
+//     return useQuery({
+//         queryKey: ["ai-models"],
+//         queryFn: () => fetch("/api/ai/get-models").then(res => res.json())
+//     });
+// }
 
 export const useStreamChat = ({onToken, onDebug, onFinished}: Props) => {
     return useMutation({
