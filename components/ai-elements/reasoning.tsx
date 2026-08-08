@@ -25,6 +25,8 @@ import {
 } from "react";
 import { Streamdown } from "streamdown";
 
+import { OrbState, ThinkingOrb } from "thinking-orbs";
+
 import { Shimmer } from "./shimmer";
 
 interface ReasoningContextValue {
@@ -150,13 +152,14 @@ export const Reasoning = memo(
 
 export type ReasoningTriggerProps = ComponentProps<
   typeof CollapsibleTrigger
-> & {
-  getThinkingMessage?: (isStreaming: boolean, duration?: number) => ReactNode;
+  > & {
+  nodeState: string;
+  getThinkingMessage?: (nodeState: OrbState | string, isStreaming: boolean, duration?: number) => ReactNode;
 };
 
-const defaultGetThinkingMessage = (isStreaming: boolean, duration?: number) => {
+const defaultGetThinkingMessage = (nodeState: string | OrbState, isStreaming: boolean, duration?: number) => {
   if (isStreaming || duration === 0) {
-    return <Shimmer duration={1}>Thinking...</Shimmer>;
+    return <Shimmer duration={1}>{`${String(nodeState).charAt(0).toLocaleUpperCase() + String(nodeState).slice(1)}...`}</Shimmer>;
   }
   if (duration === undefined) {
     return <p>Thought for a few seconds</p>;
@@ -166,6 +169,7 @@ const defaultGetThinkingMessage = (isStreaming: boolean, duration?: number) => {
 
 export const ReasoningTrigger = memo(
   ({
+    nodeState,
     className,
     children,
     getThinkingMessage = defaultGetThinkingMessage,
@@ -177,18 +181,19 @@ export const ReasoningTrigger = memo(
       <CollapsibleTrigger
         className={cn(
           "flex w-full items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground",
-          className
+          className,
         )}
         {...props}
       >
         {children ?? (
           <>
-            <BrainIcon className="size-4" />
-            {getThinkingMessage(isStreaming, duration)}
+            {/* <BrainIcon className="size-4" /> */}
+            <ThinkingOrb state={nodeState as OrbState} size={20} />
+            {getThinkingMessage(nodeState, isStreaming, duration)}
             <ChevronDownIcon
               className={cn(
                 "size-4 transition-transform",
-                isOpen ? "rotate-180" : "rotate-0"
+                isOpen ? "rotate-180" : "rotate-0",
               )}
             />
           </>

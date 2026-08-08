@@ -1,5 +1,6 @@
 
 import GradientBackground from "@/components/ui/gradient-background";
+import { HandwrittenText } from "@/components/ui/handwritten-text";
 import { SignInCard } from "@/modules/authentication/components/SignInCard";
 import React from "react";
 import {Edu_NSW_ACT_Cursive} from "next/font/google"
@@ -19,11 +20,13 @@ function SignInPage() {
           <div className="rounded-2xl w-[40vw] overflow-hidden">
             <GradientBackground className="h-full">
               <div className="text-center px-6">
-                <h2
-                  className={`${findal_font.className} text-5xl font-semibold text-white drop-shadow-lg `}
-                >
-                  Findal
-                </h2>
+                <HandwrittenText
+                  text="Findal"
+                  fontClassName={findal_font.className}
+                  fontSize={56}
+                  color="white"
+                  className="mx-auto h-24 w-64 drop-shadow-lg"
+                />
               </div>
             </GradientBackground>
           </div>

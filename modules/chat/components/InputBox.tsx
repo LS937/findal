@@ -58,7 +58,7 @@ function InputBox({ selectedMessage }: { selectedMessage: string }) {
           <div className="w-full">
             <InputGroupTextarea
               id="input-text-area"
-              placeholder="Write here..."
+              placeholder="What do you want to buy?"
               className="h-32 overflow-y-auto resize-none leading-relaxed"
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -78,14 +78,24 @@ function InputBox({ selectedMessage }: { selectedMessage: string }) {
               <SelectContent>
                 <SelectGroup>
                   <SelectLabel>Model</SelectLabel>
-                  <SelectItem className="cursor-pointer" value="gemini-2.5-flash">
+                  <SelectItem
+                    className="cursor-pointer"
+                    value="gemini-2.5-flash"
+                  >
                     Gemini 2.5 Flash
                   </SelectItem>
-                  <SelectItem className="cursor-pointer" value="gemini-2.5-pro">Gemini 2.5 Pro</SelectItem>
-                  <SelectItem className="cursor-pointer" value="gemini-2.0-flash">
+                  <SelectItem className="cursor-pointer" value="gemini-2.5-pro">
+                    Gemini 2.5 Pro
+                  </SelectItem>
+                  <SelectItem
+                    className="cursor-pointer"
+                    value="gemini-2.0-flash"
+                  >
                     Gemini 2.0 Flash
                   </SelectItem>
-                  <SelectItem className="cursor-pointer" value="gemini-2.0-pro">Gemini 2.0 Pro</SelectItem>
+                  <SelectItem className="cursor-pointer" value="gemini-2.0-pro">
+                    Gemini 2.0 Pro
+                  </SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>

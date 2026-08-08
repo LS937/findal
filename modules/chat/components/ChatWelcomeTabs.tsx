@@ -65,7 +65,7 @@ function ChatWelcomeTabs({onHandleSelectedMessage} : {onHandleSelectedMessage : 
       {starterCategories.map((category) => (
         <DropdownMenu key={category.title}>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" aria-label="More Options">
+            <Button variant="outline" size={"sm"} aria-label="More Options" className='text-xs focus-visible:ring-0 focus-visible:border-border'>
               <span>{iconMap[category.icon]}</span> {category.title}
             </Button>
           </DropdownMenuTrigger>
@@ -73,7 +73,7 @@ function ChatWelcomeTabs({onHandleSelectedMessage} : {onHandleSelectedMessage : 
             <DropdownMenuGroup>
               {category.prompts.map((message, index) => (
                 <div key={index}>
-                  <DropdownMenuItem onSelect={() => onHandleSelectedMessage(message)}>{message}</DropdownMenuItem>
+                  <DropdownMenuItem className='text-xs' onSelect={() => onHandleSelectedMessage(message)}>{message}</DropdownMenuItem>
                   {index < category.prompts.length - 1 && (
                     <DropdownMenuSeparator />
                   )}

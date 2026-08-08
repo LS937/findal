@@ -6,7 +6,7 @@ export const streamChat = async (
   onDebug: (nodes: string) => void,
 ) => {
   try {
-    const response = await fetch("http://localhost:8001/chat", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/chat`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -49,6 +49,10 @@ export const streamChat = async (
         if (data.type === "token") {
           finalText += data.content;
           onToken(data.content);
+        }
+
+        if (data.type === "error") {
+          throw new Error(data.message || "The AI backend reported an error");
         }
 
         if (data.type === "done") {

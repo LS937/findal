@@ -49,7 +49,7 @@ export const auth = betterAuth({
           ],
           successUrl: process.env.POLAR_SUCCESS_URL,
           authenticatedUsersOnly: true,
-          returnUrl: "http://localhost:3000/upgrade"
+          returnUrl: `${process.env.NEXT_PUBLIC_APP_URL}/upgrade`
         }),
         portal(),
       ],

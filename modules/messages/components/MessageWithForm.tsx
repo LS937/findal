@@ -43,8 +43,12 @@ import { useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 
 function MessageWithForm({ chatId }: { chatId: string }) {
-  const { data: session, error: userError, isPending: userIsPending } = useSession();
-  
+  const {
+    data: session,
+    error: userError,
+    isPending: userIsPending,
+  } = useSession();
+
   const searchParams = useSearchParams();
   const autoTrigger = searchParams.get("autoTrigger") === "true";
 
@@ -65,10 +69,26 @@ function MessageWithForm({ chatId }: { chatId: string }) {
   const [messages, setMessages] = useState<MessageInterface[]>([]);
   const messagesRef = useRef<MessageInterface[]>([]);
   const activeTurnModelRef = useRef<string>("gemini-2.5-flash");
-  const [runningNode, setRunningNode] = useState("");
+  const [runningNode, setRunningNode] = useState<
+    keyof typeof nodeMappingWithState | ""
+  >("");
   const hasAutoTriggeredRef = useRef(false);
 
+  const nodeMappingWithState = {
+    classify_query: "working",
+    general_query_node: "shaping",
+    intent_node: "solving",
+    youtube_fetch: "searching",
+    youtube_tools: "connecting",
+    youtube_structured: "weaving",
+    specs_fetch: "searching",
+    specs_tools: "connecting",
+    specs_structured: "weaving",
+    normalize_constraints: "breathing",
+    winner: "shaping",
+  } as const;
 
+  type RunningNode = keyof typeof nodeMappingWithState | "";
 
   const applyMessages = (
     updater:
@@ -90,11 +110,15 @@ function MessageWithForm({ chatId }: { chatId: string }) {
 
   // console.log(previousMessages)
   // console.log(messages);
-  const {mutateAsync: saveChat, isPending: chatSavePending, isError: chatSaveError } = useSaveChat();
+  const {
+    mutateAsync: saveChat,
+    isPending: chatSavePending,
+    isError: chatSaveError,
+  } = useSaveChat();
 
   const { mutateAsync, isPending, isError } = useStreamChat({
     onDebug: (node) => {
-      setRunningNode(node);
+      setRunningNode(node in nodeMappingWithState ? (node as RunningNode) : "");
     },
     onToken: (token) => {
       applyMessages((prev) => {
@@ -179,15 +203,19 @@ function MessageWithForm({ chatId }: { chatId: string }) {
     ]);
 
     setInput("");
-    const message = userMsg
+    const message = userMsg;
 
-    await mutateAsync({message, chatId, userId});
+    await mutateAsync({ message, chatId, userId });
   };
 
   useEffect(() => {
     (async () => {
       if (!autoTrigger || hasAutoTriggeredRef.current) return;
-      if (previousMessages.at(previousMessages.length - 1)?.messageRole !== MessageRole.USER) return;
+      if (
+        previousMessages.at(previousMessages.length - 1)?.messageRole !==
+        MessageRole.USER
+      )
+        return;
 
       const latestContent = previousMessages.at(-1)?.content?.trim();
       if (!latestContent) return;
@@ -208,7 +236,7 @@ function MessageWithForm({ chatId }: { chatId: string }) {
 
       const message = latestContent;
 
-      await mutateAsync({message, chatId, userId});
+      await mutateAsync({ message, chatId, userId });
     })();
   }, [autoTrigger, previousMessages]);
 
@@ -220,8 +248,11 @@ function MessageWithForm({ chatId }: { chatId: string }) {
       if (!prev.length) return prev;
       const lastMessage = prev[prev.length - 1];
       if (lastMessage.messageRole !== "ASSISTANT") return prev;
-      return [...prev.slice(0, -1), {...lastMessage, content: "Something went wrong."}]
-    })
+      return [
+        ...prev.slice(0, -1),
+        { ...lastMessage, content: "Something went wrong." },
+      ];
+    });
   }, [isError]);
 
   return (
@@ -257,11 +288,17 @@ function MessageWithForm({ chatId }: { chatId: string }) {
                   >
                     {showReasoning && (
                       <Reasoning className="w-full" isStreaming={isPending}>
-                        <ReasoningTrigger />
-                        <ReasoningContent>{runningNode}</ReasoningContent>
+                        <ReasoningTrigger
+                          nodeState={
+                            runningNode
+                              ? nodeMappingWithState[runningNode]
+                              : "working"
+                          }
+                        />
+                        {/* <ReasoningContent>{runningNode}</ReasoningContent> */}
                       </Reasoning>
                     )}
-                    <MessageContent className="group-[.is-user]:text-black">
+                    <MessageContent className="group-[.is-user]:text-black group-[.is-assistant]:text-white">
                       <MessageResponse>{message.content}</MessageResponse>
                     </MessageContent>
                   </Message>

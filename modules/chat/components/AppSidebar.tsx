@@ -59,11 +59,9 @@ import DeleteDialog from "./DeleteDialog";
 import { useRouter } from "next/navigation";
 import { MessageRole, MessageType } from "@/lib/generated/prisma/enums";
 import { ChatItem } from "@/interface";
-import {Edu_NSW_ACT_Cursive} from "next/font/google"
+import { Edu_NSW_ACT_Cursive } from "next/font/google";
 
-
-
-const findal_font = Edu_NSW_ACT_Cursive({ subsets: ['latin'], weight: "500" })
+const findal_font = Edu_NSW_ACT_Cursive({ subsets: ["latin"], weight: "500" });
 
 export function AppSidebar({
   user,
@@ -154,46 +152,53 @@ export function AppSidebar({
       <SidebarHeader className="pt-4 flex flex-col gap-4">
         <div className="space-y-8 flex flex-col items-center">
           <h1 className={findal_font.className}>Findal</h1>
-          <div className="flex flex-col gap-2 w-full">
-            <Button
-              variant={"outline"}
-              size={"sm"}
-              className="w-full cursor-pointer text-sm"
-              onClick={() => router.push("/")}
-            >
-              <span>
-                <PenBoxIcon />
-              </span>
-              New Chat
-            </Button>
-            <Button
-              variant={"outline"}
-              size={"sm"}
-              className="w-full cursor-pointer text-sm"
-              onClick={() => router.push("/upgrade")}
-            >
-              <span>
-                <StarsIcon />
-              </span>
-              Upgrade
-            </Button>
-          </div>
-        </div>
-        <div>
-          <InputGroup className="max-w-xs">
-            <InputGroupInput
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <InputGroupAddon>
-              <Search />
-            </InputGroupAddon>
-          </InputGroup>
         </div>
       </SidebarHeader>
 
-      <SidebarContent className="m-4">
+      <SidebarContent className="mt-4">
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                variant={"default"}
+                size={"sm"}
+                className="w-full cursor-pointer text-xs"
+                onClick={() => router.push("/")}
+              >
+                <span>
+                  <PenBoxIcon />
+                </span>
+                New Chat
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                variant={"default"}
+                size={"sm"}
+                className="w-full cursor-pointer text-xs"
+                onClick={() => router.push("/upgrade")}
+              >
+                <span>
+                  <StarsIcon />
+                </span>
+                Upgrade
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <InputGroup className="max-w-xs h-8 has-[[data-slot=input-group-control]:focus-visible]:border-input">
+                <InputGroupInput
+                  placeholder="Search..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="text-xs md:text-xs h-8 focus-visible:ring-0 focus-visible:border-input"
+                />
+                <InputGroupAddon>
+                  <Search className="size-3.5"/>
+                </InputGroupAddon>
+              </InputGroup>
+            </SidebarMenuItem>
+          </SidebarGroupContent>
+        </SidebarGroup>
         {filteredChats.length == 0 ? (
           <SidebarGroup>
             <h2 className="text-muted-foreground text-xs">No chats yet...</h2>

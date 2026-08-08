@@ -39,11 +39,11 @@ function UserCard({ user }: { user: any }) {
             </Avatar>
           </HoverCardTrigger>
           <HoverCardContent>
-            <div className="flex flex-col gap-1 w-64">
+            <div className="flex flex-col gap-2 w-64">
               <h3 className="text-sm font-semibold">{user.name}</h3>
               <h3 className="text-sm font-semibold italic">{user.email}</h3>
               <div>
-                <Button variant={"default"} size={"sm"} onClick={handleLogout}>
+                <Button variant={"destructive"} size={"sm"} onClick={handleLogout} className='py-4 py-2'>
                   Logout
                 </Button>
               </div>
